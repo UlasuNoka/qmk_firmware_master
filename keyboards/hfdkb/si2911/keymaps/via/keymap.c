@@ -112,7 +112,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 if (*val >= RGB_MATRIX_MAXIMUM_BRIGHTNESS) {
                     *val = 0;
                 } else {
-                    uint16_t next = (uint16_t)(*val) + RGB_MATRIX_VAL_STEP;
+                    uint16_t next = (uint16_t)(*val) + (RGB_MATRIX_MAXIMUM_BRIGHTNESS / 6);
                     *val = (next > RGB_MATRIX_MAXIMUM_BRIGHTNESS) ? RGB_MATRIX_MAXIMUM_BRIGHTNESS : (uint8_t)next;
                 }
                 eeconfig_update_kb(bled_info.raw);
